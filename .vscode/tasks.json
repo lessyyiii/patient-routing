@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Пациенты: запустить демонстрацию",
+            "type": "process",
+            "command": "py",
+            "args": [
+                "-3",
+                "-m",
+                "t18_patient_routing.demo"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Пациенты: проверить синтаксис",
+            "type": "process",
+            "command": "py",
+            "args": [
+                "-3",
+                "-m",
+                "compileall",
+                "t18_patient_routing",
+                "kit",
+                "app"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

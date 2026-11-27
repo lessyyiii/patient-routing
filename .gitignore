@@ -1,0 +1,22 @@
+# Локальные настройки с паролями
+.env
+.env.*
+!.env.example
+
+# Временные файлы Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Настройки PyCharm
+.idea/
+
+# Отчёты автоматических проверок
+.coverage
+htmlcov/
+report.xml
+
+# Резервные копии базы данных
+*.bak

@@ -5,11 +5,7 @@
             "label": "Пациенты: запустить демонстрацию",
             "type": "process",
             "command": "py",
-            "args": [
-                "-3",
-                "-m",
-                "t18_patient_routing.demo"
-            ],
+            "args": ["-3", "-m", "t18_patient_routing.demo"],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -26,6 +22,47 @@
                 "t18_patient_routing",
                 "kit",
                 "app"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: запустить проект",
+            "type": "process",
+            "command": "docker",
+            "args": ["compose", "up", "--build"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: остановить проект",
+            "type": "process",
+            "command": "docker",
+            "args": ["compose", "down"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: запустить тесты",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "run",
+                "--rm",
+                "--no-deps",
+                "app",
+                "python",
+                "-m",
+                "pytest",
+                "t18_patient_routing/test_t18.py",
+                "-v"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

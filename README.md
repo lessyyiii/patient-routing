@@ -389,3 +389,59 @@ docker compose run --rm app python -m app.export_1c
 При повторном импорте обновлены три ресурса, новых нет.
 Отчёт содержит пять пациентов, включая нарушение SLA
 и отсутствие подходящего ресурса.
+## Автоматические проверки
+
+Локальный запуск тестов:
+
+```powershell
+docker compose run --rm --no-deps app python -m pytest tests t18_patient_routing -v
+```
+
+Проверка оформления кода:
+
+```powershell
+docker compose run --rm --no-deps app python -m flake8 app tests --max-line-length=120
+```
+
+Выполняются 44 проверки: алгоритм маршрутизации, валидация,
+обработка пациентов и чтение CSV, включая граничные значения.
+Эти тесты не требуют подключения к SQL Server.
+
+GitHub Actions запускает линтер и тесты при push и pull request.
+Настройки находятся в `.github/workflows/ci.yml`.
+Результаты доступны во вкладке Actions.
+XML-отчёт сохраняется как артефакт `test-report`.
+
+## Проверка чистого клона
+
+Склонировать репозиторий и перейти в его папку.
+Создать настройки:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Заполнить `DB_PASSWORD` в `.env` и сохранить файл.
+
+Запустить отдельный тестовый проект:
+
+```powershell
+docker compose -p patient-routing-method7check -f compose.clean-test.yml up --build --abort-on-container-exit --exit-code-from app
+```
+
+Выполнить проверки:
+
+```powershell
+docker compose -p patient-routing-method7check -f compose.clean-test.yml run --rm --no-deps app python -m pytest tests t18_patient_routing -v
+docker compose -p patient-routing-method7check -f compose.clean-test.yml run --rm --no-deps app python -m flake8 app tests --max-line-length=120
+```
+
+Остановить тестовый проект:
+
+```powershell
+docker compose -p patient-routing-method7check -f compose.clean-test.yml down
+```
+
+Тестовый проект использует отдельный том базы данных.
+Команда down сохраняет его: повторный запуск использует
+существующие тестовые данные.

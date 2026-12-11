@@ -61,9 +61,11 @@
                 "python",
                 "-m",
                 "pytest",
-                "t18_patient_routing/test_t18.py",
+                "tests",
+                "t18_patient_routing",
                 "-v"
             ],
+            
             "options": {
                 "cwd": "${workspaceFolder}"
             },

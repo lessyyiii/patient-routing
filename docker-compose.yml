@@ -2,6 +2,19 @@ services:
   app:
     build: .
     image: patient-routing-app
+    command:
+      - sh
+      - -c
+      - python -m app.main init && python -m app.main run --with-invalid
+    environment:
+      DB_HOST: db
+      DB_PORT: "1433"
+      DB_NAME: ${DB_NAME:-patient_routing}
+      DB_USER: ${DB_USER:-sa}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
 
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest

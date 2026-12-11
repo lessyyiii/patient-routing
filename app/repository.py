@@ -56,6 +56,8 @@ def load_resources(conn):
         ]
     finally:
         cur.close()
+
+
 def save_run(conn, patients, results, rejected):
     """Сохраняет запуск. Подтверждение транзакции выполняет вызывающий код."""
     cur = conn.cursor()

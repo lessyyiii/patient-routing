@@ -26,6 +26,8 @@ def show_results(results, rejected):
 
     print(f"Обработано корректных пациентов: {summary['patients']}")
     print(f"Среднее ожидание: {summary['avg_wait']} мин")
+    print(f"Максимальное ожидание: {summary['max_wait']} мин")
+    print(f"В SLA: {summary['sla_rate']}% назначенных пациентов")
     print(f"Нарушения SLA: {summary['breaches']}")
     print(f"Без подходящего ресурса: {summary['unroutable']}")
     print(f"Отклонено входных записей: {len(rejected)}")

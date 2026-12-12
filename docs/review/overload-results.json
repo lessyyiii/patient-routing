@@ -1,0 +1,47 @@
+[
+  {
+    "patients": 10,
+    "resources": 1,
+    "assigned_count": 10,
+    "avg_wait": 90.0,
+    "max_wait": 180,
+    "breach_count": 8,
+    "sla_rate": 20.0
+  },
+  {
+    "patients": 100,
+    "resources": 1,
+    "assigned_count": 100,
+    "avg_wait": 990.0,
+    "max_wait": 1980,
+    "breach_count": 98,
+    "sla_rate": 2.0
+  },
+  {
+    "patients": 1000,
+    "resources": 1,
+    "assigned_count": 1000,
+    "avg_wait": 9990.0,
+    "max_wait": 19980,
+    "breach_count": 998,
+    "sla_rate": 0.2
+  },
+  {
+    "patients": 1000,
+    "resources": 2,
+    "assigned_count": 1000,
+    "avg_wait": 4990.0,
+    "max_wait": 9980,
+    "breach_count": 996,
+    "sla_rate": 0.4
+  },
+  {
+    "patients": 1000,
+    "resources": 5,
+    "assigned_count": 1000,
+    "avg_wait": 1990.0,
+    "max_wait": 3980,
+    "breach_count": 990,
+    "sla_rate": 1.0
+  }
+]

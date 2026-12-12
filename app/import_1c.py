@@ -2,6 +2,7 @@ import argparse
 import csv
 from pathlib import Path
 
+from .cli import run_command
 from .db import connect
 
 
@@ -172,8 +173,8 @@ def main():
         default="/srv/exchange/resources_from_1c.csv",
     )
     args = parser.parse_args()
-    import_resources(args.file)
+    return run_command(lambda: import_resources(args.file))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

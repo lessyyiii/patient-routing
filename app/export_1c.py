@@ -2,6 +2,7 @@ import argparse
 import csv
 from pathlib import Path
 
+from .cli import run_command
 from .db import connect
 
 
@@ -103,8 +104,8 @@ def main():
     parser.add_argument("--run-id", type=int)
     args = parser.parse_args()
 
-    export_results(args.file, args.run_id)
+    return run_command(lambda: export_results(args.file, args.run_id))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
